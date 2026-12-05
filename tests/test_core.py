@@ -1220,6 +1220,21 @@ class PublicDeploymentTests(unittest.TestCase):
             ):
                 db.initialize()
                 with TestClient(app, base_url="https://testserver") as client:
+                    preflight = client.options(
+                        "/api/auth/status",
+                        headers={
+                            "Origin": "https://dhruv-bot-frontend.vercel.app",
+                            "Access-Control-Request-Method": "GET",
+                        },
+                    )
+                    self.assertEqual(
+                        preflight.headers["access-control-allow-origin"],
+                        "https://dhruv-bot-frontend.vercel.app",
+                    )
+                    self.assertEqual(
+                        preflight.headers["access-control-allow-credentials"],
+                        "true",
+                    )
                     self.assertEqual(client.get("/api/status").status_code, 401)
                     with self.assertRaises(WebSocketDisconnect):
                         with client.websocket_connect("/ws"):
@@ -1235,6 +1250,8 @@ class PublicDeploymentTests(unittest.TestCase):
                     )
                     self.assertEqual(login.status_code, 200)
                     self.assertTrue(client.cookies.get("qp_session"))
+                    self.assertIn("samesite=none", login.headers["set-cookie"].lower())
+                    self.assertIn("; secure", login.headers["set-cookie"].lower())
                     self.assertEqual(
                         client.get("/api/status").json()["mt5"]["connected"],
                         False,

@@ -133,9 +133,14 @@ app = FastAPI(
 )
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "https://dhruv-bot-frontend.vercel.app",
+    ],
     allow_methods=["*"],
     allow_headers=["*"],
+    allow_credentials=True,
 )
 db.initialize()
 killed = False
@@ -324,8 +329,8 @@ def auth_login(credentials: LoginRequest, response: Response) -> dict:
         max_age=SESSION_SECONDS,
         expires=expires,
         httponly=True,
-        secure=True,
-        samesite="strict",
+        secure=PUBLIC_MODE,
+        samesite="none" if PUBLIC_MODE else "strict",
         path="/",
     )
     return {"authenticated": True}
@@ -337,7 +342,7 @@ def auth_logout(response: Response) -> dict:
         SESSION_COOKIE,
         httponly=True,
         secure=PUBLIC_MODE,
-        samesite="strict",
+        samesite="none" if PUBLIC_MODE else "strict",
         path="/",
     )
     return {"authenticated": False}
