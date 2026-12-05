@@ -1,0 +1,8 @@
+# Quant Pilot multi-agent strategy (completed M5 candles; H1 is aggregated from M5)
+Timeframe: M5
+Buy condition: previous candle close > open
+Sell condition: previous candle close < open
+Doji: skip
+Stop loss: previous candle low for buy; high for sell
+Risk per trade: 1%
+Take profit: 2R

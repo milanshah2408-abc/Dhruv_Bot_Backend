@@ -1,0 +1,9 @@
+Max open trades: 2
+Max daily drawdown: 4%
+Minimum confidence: 7/10
+Minimum risk/reward: 1:2
+Risk per trade: 1%
+Lot size: 0.2
+Max risk per trade: 2%
+Duplicate trades: rejected
+Gold trading sessions: London and New York and All
